@@ -381,7 +381,19 @@ You can test websockets using [websocat](https://github.com/vi/websocat):
     }
   }
   ```
-For a demonstration, please check the example under the examples filder: `websocket_client.py`
+See [the Python WebSocket client](examples/websocket_client.py) for a streaming example.
+
+[The JavaScript example](examples/attitude.mjs) reads the latest `ATTITUDE` over REST,
+then listens for live updates over WebSocket. It uses system 1 and component 1.
+The example only reads data. If that sender is not streaming `ATTITUDE`, the client
+waits until a sample arrives.
+It can miss updates between the REST request and the WebSocket subscription.
+
+Run it with Node.js 22.4 or newer, with no additional packages. Press Ctrl+C to stop.
+
+```sh
+node examples/attitude.mjs http://127.0.0.1:8088
+```
 
 # Benchmark
 The following benchmarks were extracted from a raspberry pi 3 connected to a pixhawk running ArduSub.
